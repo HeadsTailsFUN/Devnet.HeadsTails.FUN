@@ -8,9 +8,21 @@ import {
   isChallengeFresh,
   newNonce,
   newSessionToken,
+  resolveWalletAuthDomain,
 } from "./message.js";
 
 describe("auth challenge", () => {
+  it("displays the canonical HTTPS hostname despite a stale Vercel setting", () => {
+    assert.equal(resolveWalletAuthDomain("https://headstails.fun/api/auth/challenge", "headstails-devnet-beta.vercel.app"), "headstails.fun");
+    assert.equal(resolveWalletAuthDomain("https://headstails.fun/api/auth/verify", "headstails-devnet-beta.vercel.app"), "headstails.fun");
+  });
+
+  it("keeps configured preview and local behavior without treating a lookalike as canonical", () => {
+    assert.equal(resolveWalletAuthDomain("https://headstails.fun.example/api/auth/challenge", "preview.example"), "preview.example");
+    assert.equal(resolveWalletAuthDomain("https://headstails.fun:8443/api/auth/challenge", "preview.example"), "preview.example");
+    assert.equal(resolveWalletAuthDomain("http://127.0.0.1:3000/api/auth/challenge"), "127.0.0.1:3000");
+  });
+
   it("message is human-readable and binds wallet+nonce+expiry", () => {
     const c = {
       nonce: "abc",

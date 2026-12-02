@@ -1,4 +1,6 @@
-# Hosted restricted QA
+# Hosted restricted QA (historical)
+
+This record describes the original closed test phase. Current public Devnet access is at [HeadsTails.fun](https://headstails.fun/) and requires signed verification of wallet ownership.
 
 The actual game is deployed at https://headstails-devnet-beta.vercel.app/. HTS intake is open under the USD-corrected executable; legacy intake remains paused. The website requires signed ownership sessions for the two owner-designated QA wallets. Bare public addresses are not authentication. The underlying program is permissionless; website admission is not an on-chain allowlist.
 

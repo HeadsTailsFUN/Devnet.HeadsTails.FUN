@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { CHALLENGE_TTL_MS, buildAuthMessage, newNonce, type Challenge } from "@/lib/auth/message";
+import { CHALLENGE_TTL_MS, buildAuthMessage, newNonce, resolveWalletAuthDomain, type Challenge } from "@/lib/auth/message";
 import { isValidWallet } from "@/lib/solana/sponsorGate";
 
 export const runtime = "nodejs";
@@ -24,15 +24,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return NextResponse.json({ error: "unavailable" }, { status: 503 });
 
-  const configured = process.env.NEXT_PUBLIC_APP_DOMAIN ?? "";
-  let domain = configured.trim();
-  if (!domain) {
-    try {
-      domain = new URL(req.url).host;
-    } catch {
-      domain = "HeadsTails.fun";
-    }
-  }
+  const domain = resolveWalletAuthDomain(req.url, process.env.NEXT_PUBLIC_APP_DOMAIN);
   const now = Date.now();
   const challenge: Challenge = {
     nonce: newNonce(),

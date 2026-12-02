@@ -19,6 +19,19 @@ export interface Challenge {
   expiresAt: string;
 }
 
+/** Use the canonical host in production wallet prompts, even with an old configured alias. */
+export function resolveWalletAuthDomain(requestUrl: string, configuredDomain = ""): string {
+  let requestHost = "";
+  try {
+    const url = new URL(requestUrl);
+    if (url.protocol === "https:" && url.host === "headstails.fun") return url.host;
+    requestHost = url.host;
+  } catch {
+    // Retain the configured domain for development or malformed requests.
+  }
+  return configuredDomain.trim() || requestHost || "HeadsTails.fun";
+}
+
 export function newNonce(): string {
   return randomHex(32);
 }

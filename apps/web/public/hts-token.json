@@ -2,13 +2,13 @@
   "name": "HeadsTails",
   "symbol": "HTS",
   "description": "HeadsTails Devnet Beta test token",
-  "image": "https://headstails-devnet-beta.vercel.app/assets/token/hts.png",
-  "external_url": "https://headstails-devnet-beta.vercel.app",
+  "image": "https://headstails.fun/assets/token/hts.png",
+  "external_url": "https://headstails.fun",
   "properties": {
     "category": "fungible",
     "files": [
       {
-        "uri": "https://headstails-devnet-beta.vercel.app/assets/token/hts.png",
+        "uri": "https://headstails.fun/assets/token/hts.png",
         "type": "image/png"
       }
     ]

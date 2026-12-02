@@ -10,6 +10,7 @@ import {
   hashToken,
   isChallengeFresh,
   newSessionToken,
+  resolveWalletAuthDomain,
   type Challenge,
 } from "@/lib/auth/message";
 import { sessionCookieOptions } from "@/lib/auth/session";
@@ -75,18 +76,9 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (c.expiresAt !== expiresAt || c.issuedAt !== issuedAt) {
     return NextResponse.json({ error: "invalid challenge" }, { status: 401 });
   }
-  const configured = process.env.NEXT_PUBLIC_APP_DOMAIN ?? "";
-  let domain = configured.trim();
-  if (!domain) {
-    try {
-      domain = new URL(req.url).host;
-    } catch {
-      domain = "HeadsTails.fun";
-    }
-  }
   const full: Challenge = {
     nonce: c.nonce,
-    domain,
+    domain: resolveWalletAuthDomain(req.url, process.env.NEXT_PUBLIC_APP_DOMAIN),
     wallet,
     cluster: process.env.NEXT_PUBLIC_SOLANA_CLUSTER ?? "devnet",
     issuedAt,

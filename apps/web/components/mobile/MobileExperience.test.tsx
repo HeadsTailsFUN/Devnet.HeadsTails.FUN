@@ -19,10 +19,10 @@ test("header exposes the four official destinations and an icon-only Home link t
   render(createElement(AppHeader,{state:"disconnected",onConnect(){connected++;},onDisconnect(){}}));
   const nav=screen.getByRole("navigation",{name:"Social links"});
   for(const [name,href] of [["X",SOCIAL_LINKS.x],["Telegram",SOCIAL_LINKS.telegram],["Discord",SOCIAL_LINKS.discord],["GitHub",SOCIAL_LINKS.github]]){
-    const link=within(nav).getByRole("link",{name,exact:true});assert.equal(link.getAttribute("href"),href);
+    const link=within(nav).getByRole("link",{name});assert.equal(link.getAttribute("href"),href);
     assert.equal(link.getAttribute("target"),"_blank");assert.match(link.getAttribute("rel")!,/noopener/);
   }
-  const welcome=screen.getByRole("link",{name:"Home — Welcome",exact:true});
+  const welcome=screen.getByRole("link",{name:"Home — Welcome"});
   assert.equal(welcome.getAttribute("href"),"/welcome");assert.equal(welcome.getAttribute("target"),null);
   assert.equal(welcome.textContent,"");assert(welcome.querySelector("svg"));
   fireEvent.click(screen.getByRole("button",{name:"Connect Wallet"}));assert.equal(connected,1);

@@ -2,7 +2,7 @@
 
 HeadsTails Solana Devnet Beta. Source repository: [HeadsTailsFUN/Devnet.HeadsTails.FUN](https://github.com/HeadsTailsFUN/Devnet.HeadsTails.FUN).
 
-Play the hosted application at [headstails-devnet-beta.vercel.app](https://headstails-devnet-beta.vercel.app/). The current deployment uses signed-wallet admission for owner-designated restricted QA; public source availability does not open gameplay to every wallet.
+Play the public Devnet beta at [HeadsTails.fun](https://headstails.fun/). Connect a Solana wallet set to Devnet and sign the wallet ownership message. Ordinary eligible wallets can play without owner approval. The beta uses test HTS and Devnet SOL. It does not require a token purchase or a real-money deposit.
 
 HeadsTails is a wallet-connected 1v1 coin-flip game: choose HEADS or TAILS, join a room, escrow equal HTS stakes on Solana Devnet, receive genuine ORAO VRF randomness, and settle the full pot to the winner with a 0% protocol fee. Profiles, chat, leaderboard, history, Points and referrals are included.
 
@@ -19,13 +19,13 @@ HeadsTails is a wallet-connected 1v1 coin-flip game: choose HEADS or TAILS, join
 | $10 room | 1,000 HTS per player; 2,000 HTS pot |
 | $100 / $1,000 rooms | Coming Soon |
 | Conversion | Simulated Devnet Test Rate: 100 HTS = $1 |
-| Eligible welcome grant | 200 existing HTS, one versioned successful claim |
+| Eligible welcome grant | 10,000 existing test HTS, one successful claim per eligible wallet and mint, subject to treasury availability |
 
 **The USD reference is simulated. HTS has no asserted market price, redeemability or guaranteed financial value.** Points are off-chain records, not a promise of future tokens or compensation.
 
 The owner personally signed real two-wallet matches in both live rooms. On-chain stakes, genuine ORAO fulfillment, exact full-pot payouts, history and Points were independently verified. Fee assistance supplied real Devnet SOL and reimbursed eligible action costs. The owner subsequently reported further successful testing; independent browser-closure recovery acceptance was not recorded. See [release verification](docs/RELEASE_VERIFICATION.md).
 
-The website runs on Vercel. Bounded authenticated serverless recovery uses Supabase scheduling, HMAC authentication, replay protection and journaled operations; it does not require an owner PC worker. Scheduling transport was observed; this is not a guarantee of eventual settlement under every provider outage. Historical original-mint liabilities remain in their separate namespace with legacy intake paused.
+The website runs on Vercel. The production recovery schedule calls an authenticated Vercel Cron route each minute. Supabase stores operation journals and coordinates recovery so it can run independently of player browsers. Historical original-mint liabilities remain in their separate namespace with legacy intake paused.
 
 ## Source layout
 
@@ -54,7 +54,7 @@ Copy the blank `.env.example` to ignored `apps/web/.env.local` and configure you
 
 See [development](docs/DEVELOPMENT.md), [architecture](docs/ARCHITECTURE.md), [database setup](docs/DATABASE.md), [HTS model](docs/HTS.md), [USD reference](docs/USD_REFERENCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Building source does not authorize deployments, migrations, signing or account changes.
 
-The [UI/community refinement candidate](docs/UI_REFINEMENT.md) documents the responsive update, optional teams, bounded chat/history and its separate additive migration/cutover requirement.
+See [How to verify](https://headstails.fun/how-to), [tokenomics](https://headstails.fun/tokenomics) and [terms](https://headstails.fun/terms). The [restricted QA record](docs/RESTRICTED_QA.md) documents the earlier closed test phase.
 
 ## License
 

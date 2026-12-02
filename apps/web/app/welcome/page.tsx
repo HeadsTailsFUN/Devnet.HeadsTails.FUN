@@ -48,7 +48,8 @@ const reasons: { title: string; text: string; icon: WelcomeIconName }[] = [
 const faqs = [
   ["What is HeadsTails.fun?", "A 1v1 coin-flip game on Solana. Choose HEADS or TAILS, enter a room and match with another player on the opposite side. The current release runs on Devnet."],
   ["Which wallet do I need?", "Use a compatible Solana wallet such as Phantom or Backpack. Launch the app to see supported wallet options. On mobile, you can open the app in a supported wallet's browser."],
-  ["How do I know the flip is fair?", "The match uses ORAO randomness recorded on Solana. The verification guide shows how to read that randomness, calculate the winning side and check the payout. Open-source code is available for independent review; it is not a claim of a security audit."],
+  ["How do I start playing?", "Open the Devnet beta, connect a supported Solana wallet set to Devnet, and verify wallet ownership. Eligible new wallets can receive a welcome grant of test HTS, subject to availability. You do not need to buy tokens or deposit real money."],
+  ["How do I know the flip is fair?", "The match uses ORAO randomness recorded on Solana. The verification guide shows how to read that randomness, calculate the winning side and check the payout. The published source code is available for independent review."],
   ["Am I playing with real money?", "No. This is the Devnet Beta. The 100 HTS and 1,000 HTS rooms use test tokens. Their $1 and $10 labels are simulated USD references, not redeemable dollar balances."],
   ["How do I get test tokens?", "Connect and authenticate your wallet in the app. Eligible new wallets can receive the site's one-time test-token grant. Availability and funding requirements are shown in the app; test HTS has no promised monetary value."],
 ];

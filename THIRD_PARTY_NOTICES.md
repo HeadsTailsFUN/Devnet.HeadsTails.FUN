@@ -12,6 +12,8 @@ The application loads Fredoka and Inter through Next.js Google Fonts. Their SIL 
 
 JavaScript dependencies are declared in package.json files and pinned in pnpm-lock.yaml; Rust dependencies are pinned in Cargo.lock. Each dependency retains its own upstream license. These dependency declarations do not sublicense original project code. Generated dependency directories, binaries, and source maps are excluded from the export.
 
+The optional WalletConnect integration declares Reown AppKit and WalletConnect SDK packages. Consult each installed version's `LICENSE.md` and the [Reown AppKit Community License](https://github.com/reown-com/appkit/blob/main/LICENSE.md) for applicable attribution, redistribution, network and commercial-use terms. Portions © 2025 Reown, Inc. All Rights Reserved.
+
 ## Brand and image assets
 
 The combined HeadsTails coin, HEADS dog, TAILS cat, arena artwork, and favicon are existing project assets preserved for the candidate. The square HTS logo uses transparent padding around the original combined coin; it was not regenerated. The owner authorized publication of the existing release artwork with this source. No broader artwork reuse license is granted. Original author/source records are retained privately and are not replaced by an invented license here.
