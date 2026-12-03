@@ -22,7 +22,7 @@ Wallet logos in `apps/web/public/assets/wallets` identify the corresponding wall
 
 ## Project license
 
-The owner has not selected an original project-code or artwork license. This publication grants no new project-wide reuse rights. No MIT or other project license has been fabricated.
+Copyright 2026 HeadsTails. The original Devnet software listed in [LICENSE_SCOPE.md](LICENSE_SCOPE.md) is licensed under [Apache License 2.0](LICENSE). Third-party components and the artwork, fonts, logos and marks described above remain outside that software license.
 
 
 ## Cached Fredoka/Inter fonts

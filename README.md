@@ -58,4 +58,6 @@ See [How to verify](https://headstails.fun/how-to), [tokenomics](https://headsta
 
 ## License
 
-No project-wide open-source license has been selected or granted. Public source publication does not grant additional reuse rights to project code or artwork. Dependencies retain their respective licenses; wallet marks remain third-party trademarks. See THIRD_PARTY_NOTICES.md.
+Copyright 2026 HeadsTails.
+
+HeadsTails Devnet software listed in [LICENSE_SCOPE.md](LICENSE_SCOPE.md) is licensed under [Apache License 2.0](LICENSE). The software license excludes branding, artwork and other materials outside that scope. Third-party components and assets retain their own terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
