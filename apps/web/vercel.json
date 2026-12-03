@@ -4,6 +4,10 @@
     {
       "path": "/api/cron/maintain-rooms",
       "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/website-activity",
+      "schedule": "* * * * *"
     }
   ]
 }
